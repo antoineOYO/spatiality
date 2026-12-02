@@ -1,0 +1,90 @@
+[
+    {
+        "data": {
+            "hash": "practice_1",
+            "left_context": "Let's meet",
+            "target": "in front of",
+            "right_context": "the Dipòsit de les Aigües !",
+            "target_text": "Dipòsit de les Aigües",
+            "text": "Let's meet in front of the Dipòsit de les Aigües!",
+            "feedback": "A rating of 5 would be appropriate. The first checkbox should also be checked because the interpretation depends on identifying a named place (Dipòsit de les Aigües)."
+        }
+    },
+    {
+        "data": {
+            "hash": "practice_2",
+            "left_context": "That handbag is done ",
+            "target": "by hand",
+            "right_context": " !",
+            "target_text": "by hand",
+            "text": "That handbag is done by hand !",
+            "feedback": "An appropriate rating is 1 (not spatial), because the highlighted term does not describe a visual arrangement."
+        }
+    },
+    {
+        "data": {
+            "hash": "practice_3",
+            "left_context": "It's usually very noisy",
+            "target": "in",
+            "right_context": "bars.",
+            "target_text": "bars",
+            "text": "It's usually very noisy in bars.",
+            "feedback": "Most people would give a rating around 3 because the highlighted word sets a spatial frame for the sentence, but refers to a general category rather than identifying a particular bar."
+        }
+    },
+    {
+        "data": {
+            "hash": "practice_4",
+            "left_context": "",
+            "target": "At",
+            "right_context": "the chess club, competitions are organised every first Sunday of the month.",
+            "target_text": "chess club",
+            "text": "At the chess club, competitions are organised every first Sunday of the month.",
+            "feedback": "Most participants would likely choose 5 because the highlighted word frames the action described in the sentence."
+        }
+    },
+    {
+        "data": {
+            "hash": "practice_5",
+            "left_context": "Maria goes",
+            "target": "to",
+            "right_context": "her judo lesson every Monday night.",
+            "target_text": "judo lesson",
+            "text": "Maria goes to her judo lesson every Monday night.",
+            "feedback": "Most participants would likely choose 2 because the highlighted word describes a movement in space, but neither the trajectory nor the destination are clearly expressed."
+        }
+    },
+    {
+        "data": {
+            "hash": "practice_6",
+            "left_context": "The bear was maybe",
+            "target": "amongst",
+            "right_context": "the pine trees.",
+            "target_text": "pine trees",
+            "text": "The bear was maybe amongst the pine trees.",
+            "feedback": "Most people would give a rating of 4 or 5. We could easily picture the scene."
+        }
+    },
+    {
+        "data": {
+            "hash": "practice_7",
+            "left_context": "He was bouncing like a monkey",
+            "target": "on",
+            "right_context": "a rope.",
+            "target_text": "monkey on a rope",
+            "text": "He was bouncing like a monkey on a rope.",
+            "feedback": "A rating of 4 is appropriate since the comparison is very vivid, although there is no actual monkey on a rope."
+        }
+    },
+    {
+        "data": {
+            "hash": "practice_8",
+            "left_context": "Well, I rowed a boat",
+            "target": "at",
+            "right_context": "school.",
+            "target_text": " school",
+            "text": "Well, I rowed a boat at school.",
+            "feedback": "Most people would understand the highlighted term as referring to a period of life rather than describing where the action took place, so a rating of 2 or 3 is appropriate."
+        }
+    }
+]

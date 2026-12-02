@@ -1,0 +1,109 @@
+body {
+  background: #eef1f6;
+  color: #1f2937;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  font-size: 18px;
+}
+
+/* the white "card" holding everything */
+.jspsych-content {
+  max-width: 880px;
+  width: 92vw;
+  padding: 32px 40px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+  text-align: left;
+  line-height: 1.55;
+}
+
+h2 { margin-top: 0; }
+.text-screen { max-width: 700px; margin: 0 auto; }
+.hint { text-align: center; color: #6b7280; font-size: 15px; margin-top: 28px; }
+
+/* buttons */
+.jspsych-btn {
+  background: #2563eb; color: #fff; border: none; border-radius: 8px;
+  padding: 10px 22px; font-size: 16px; cursor: pointer;
+}
+.jspsych-btn:hover { background: #1d4ed8; }
+#jspsych-survey-html-form-next, #help-close { display: block; margin: 24px auto 0; }
+
+/* questionnaire */
+input[type=text], input[type=number], select {
+  margin-top: 6px; padding: 8px 10px; font-size: 16px;
+  border: 1px solid #cbd5e1; border-radius: 8px; min-width: 260px;
+}
+
+/* rating trial */
+.top-bar { display: flex; justify-content: space-between; color: #6b7280; font-size: 15px; }
+.link-btn { background: none; border: none; color: #2563eb; cursor: pointer; font-size: 15px; }
+.link-btn:hover { text-decoration: underline; }
+
+.kwic {
+  margin: 24px 0 18px; padding: 22px 26px; text-align: center;
+  background: #f3f4f6; border-radius: 12px; font-size: 22px;
+}
+.kwic b { color: #1d4ed8; }
+.question { text-align: center; font-weight: 600; }
+
+.scale { display: flex; justify-content: center; gap: 28px; margin: 28px 0; }
+.choice { position: relative; display: flex; flex-direction: column; align-items: center; width: 110px; cursor: pointer; }
+.choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.dot {
+  width: 48px; height: 48px; line-height: 44px; text-align: center;
+  border: 2px solid #94a3b8; border-radius: 50%; background: #fff; font-weight: 600;
+}
+.choice:hover .dot { border-color: #2563eb; }
+.choice input:checked + .dot { background: #2563eb; border-color: #2563eb; color: #fff; }
+.choice input:focus-visible + .dot { outline: 3px solid #93c5fd; }
+.scale-label { margin-top: 8px; font-size: 14px; color: #475569; text-align: center; }
+
+.flags label { display: block; margin: 8px 0; font-size: 16px; cursor: pointer; }
+.flags input { width: 18px; height: 18px; margin-right: 8px; vertical-align: middle; }
+
+.feedback { margin: 20px auto 0; padding: 16px 22px; max-width: 700px;
+  background: #e8f5e9; color: #1b5e20; border-radius: 12px; text-align: center; }
+
+/* help window */
+.hidden { display: none !important; }
+.overlay {
+  position: fixed; inset: 0; z-index: 10; background: rgba(15, 23, 42, 0.5);
+  display: flex; align-items: center; justify-content: center;
+}
+.overlay-card {
+  background: #fff; border-radius: 16px; padding: 24px 32px;
+  width: min(760px, 92vw); max-height: 85vh; overflow-y: auto;
+}
+.tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.tab { padding: 8px 16px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f3f4f6; cursor: pointer; font-size: 15px; }
+.tab.active { background: #dbeafe; border-color: #2563eb; }
+
+/* jsPsych's default button list at the end screen */
+#jspsych-html-button-response-btngroup { margin-top: 20px; }
+
+/* underlined highlighted word */
+.kwic u { text-underline-offset: 5px; }
+
+/* thank-you screen */
+.code-box {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  margin: 12px 0 24px; padding: 16px;
+  background: #f3f4f6; border: 2px dashed #94a3b8; border-radius: 12px;
+}
+.code-box span {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 28px; letter-spacing: 2px; user-select: all;
+}
+.warning { margin: 16px 0; padding: 12px 16px; background: #fef3c7; color: #92400e; border-radius: 10px; }
+
+/* test mode only */
+.data-dump { overflow-x: auto; font-size: 12px; padding: 12px; background: #f3f4f6; border-radius: 8px; }
+
+
+/* self-evaluation form */
+.scale.compact { margin: 8px 0 26px; }
+.free-text {
+  width: 100%; box-sizing: border-box; padding: 10px;
+  font: inherit; font-size: 16px; border: 1px solid #cbd5e1; border-radius: 8px;
+}

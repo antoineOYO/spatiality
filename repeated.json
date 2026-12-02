@@ -1,0 +1,68 @@
+[
+    {
+        "data": {
+            "hash": "['Books', 'Doyle_Arthur_Conan-Hound_of_the_Baskervilles/en-fr/s1477.2-s1477.2', 146, 151]",
+            "states": "['accepted', 'submitted', 'submitted']",
+            "tag": "",
+            "text": "In that gloomy tunnel it must indeed have been a dreadful sight to see that huge black creature, with its flaming jaws and blazing eyes, bounding after its victim.",
+            "pLemma": "after",
+            "end_char": 151,
+            "target_text": "Dans ce tunnel obscur, le spectacle dut être affreux de cette énorme bête noire, environnée de flammes bondissant à la poursuite de sa proie.",
+            "html_text": "In that gloomy tunnel it must indeed have been a dreadful sight to see that huge black creature, with its flaming jaws and blazing eyes, bounding <mark>after</mark> its victim.",
+            "uncertain": "",
+            "start_char": 146,
+            "left_context": "[...] see that huge black creature, with its flaming jaws and blazing eyes, bounding ",
+            "target": "after",
+            "right_context": " its victim.",
+            "ratings": "[3, 3, 3]",
+            "mean_rating": 3,
+            "final_rating": 3,
+            "status": "reviewed",
+            "agreement": 100
+        }
+    },
+    {
+        "data": {
+            "hash": "['Books', 'Verne_Jules-20000_lieues_sous_les_mers/en-fr/s3479.2-s3479.2', 14, 16]",
+            "states": "['submitted', 'submitted', 'submitted']",
+            "tag": "",
+            "text": "Taking refuge in my stateroom, we stared at each other without pronouncing a word.",
+            "pLemma": "in",
+            "end_char": 16,
+            "target_text": "Réfugiés dans ma chambre, nous nous regardions sans prononcer une parole.",
+            "html_text": "Taking refuge <mark>in</mark> my stateroom, we stared at each other without pronouncing a word.",
+            "uncertain": "",
+            "start_char": 14,
+            "left_context": "Taking refuge ",
+            "target": "in",
+            "right_context": " my stateroom, we stared at each other without pronouncing a word.",
+            "ratings": "[5, 5, 5]",
+            "mean_rating": 5,
+            "final_rating": 5,
+            "status": "unreviewed",
+            "agreement": 100
+        }
+    },
+    {
+        "data": {
+            "hash": "['OpenSubtitles', '1940/32635/1954370372/en-fr/697-656', 7, 14]",
+            "states": "['updated', 'submitted', 'submitted']",
+            "tag": "",
+            "text": "You're amongst friends.",
+            "pLemma": "amongst",
+            "end_char": 14,
+            "target_text": "Nous sommes entre amis.",
+            "html_text": "You're <mark>amongst</mark> friends.",
+            "uncertain": "",
+            "start_char": 7,
+            "left_context": "You're ",
+            "target": "amongst",
+            "right_context": " friends.",
+            "ratings": "[2, 2, 2]",
+            "mean_rating": 2,
+            "final_rating": 2,
+            "status": "reviewed",
+            "agreement": 100
+        }
+    }
+]
