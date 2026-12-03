@@ -2,7 +2,7 @@
 // SETTINGS - the only things you should need to change
 // =====================================================================
 const DATAPIPE_ID = "OQWq8icKJKsr";          // from pipe.jspsych.org
-const PROLIFIC_COMPLETION_CODE = "XXXXXXX";      // from your Prolific study page
+const PROLIFIC_COMPLETION_CODE = "C163CJ1R";      // from your Prolific study page
 const N_TRIALS = null;                              // number of main trials. null = use all stimuli
                                                  // (items of repeated.json come IN ADDITION, each shown twice)
 
