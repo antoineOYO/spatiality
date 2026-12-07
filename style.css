@@ -59,9 +59,14 @@ input[type=text], input[type=number], select {
 .choice input:focus-visible + .dot { outline: 3px solid #93c5fd; }
 .scale-label { margin-top: 8px; font-size: 14px; color: #475569; text-align: center; }
 
-.flags label { display: block; margin: 8px 0; font-size: 16px; cursor: pointer; }
-.flags input { width: 18px; height: 18px; margin-right: 8px; vertical-align: middle; }
-
+.flags label { display: block; margin: 8px 0; font-size: 16px; cursor: pointer;   accent-color: #2563eb;}
+.flags input {
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+  vertical-align: middle;
+  accent-color: #2563eb;
+}
 .feedback { margin: 20px auto 0; padding: 16px 22px; max-width: 700px;
   background: #e8f5e9; color: #1b5e20; border-radius: 12px; text-align: center; }
 

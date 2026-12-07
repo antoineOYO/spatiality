@@ -9,8 +9,10 @@ const N_TRIALS = null;                              // number of main trials. nu
 // Data is only sent to DataPipe once you've put a real experiment id above
 const SAVE_ENABLED = DATAPIPE_ID !== "YOUR_DATAPIPE_ID";
 
-const PROMPT = "To what extent does the highlighted word describe a spatial layout you could experience through vision?";
-const SCALE_LABELS = ["Not at all<br>spatial", "Slightly<br>spatial", "Moderately<br>spatial", "Very<br>spatial", "Completely<br>spatial"];
+// const PROMPT = "To what extent does the highlighted word describe a spatial layout you could experience through vision?";
+// const SCALE_LABELS = ["Not at all<br>spatial", "Slightly<br>spatial", "Moderately<br>spatial", "Very<br>spatial", "Completely<br>spatial"];
+const PROMPT = "To what extent does the highlighted word answer a question such as “WHERE?”, “TO WHERE?” or “WHERE FROM?”";
+const SCALE_LABELS = ["Not at all", "Slightly", "Moderately", "Largely", "Completely"];
 
 // =====================================================================
 // SETUP
@@ -31,7 +33,6 @@ jsPsych.data.addProperties({
 
 let instructions_html = "";        // filled in main()
 let practice_items = [];           // filled in main()
-let paused_ms = 0;                 // time spent in the help window during the current trial
 let questionnaire_attempts = 0;    // how many times the questionnaire was submitted
 let attention_passed = false;      // result of the last attention trap
 let save_failed = false;           // set to true if DataPipe reports an error
@@ -100,10 +101,18 @@ function check_stimuli(stimuli) {
   });
 }
 
+function check_examples(items) {
+  items.forEach((item, i) => {
+    const r = item.data && Number(item.data.rating);
+    if (!(r >= 1 && r <= 5)) throw new Error(`Example ${i + 1} needs a "rating" between 1 and 5 in practice.json`);
+    if (!item.data.feedback) throw new Error(`Example ${i + 1} needs a "feedback" text`);
+  });
+}
+
 // The data we keep: ratings, self-evaluation
 function get_csv() {
   return jsPsych.data.get()
-    .filterCustom((trial) => ["questionnaire", "rating", "self_evaluation"].includes(trial.task))
+    .filterCustom((trial) => ["questionnaire", "rating", "attention_check", "self_evaluation"].includes(trial.task))
     .ignore(["response", "stimulus", "plugin_version"])
     .csv();
 }
@@ -164,48 +173,61 @@ const reread_message = {
 // =====================================================================
 // RATING TRIAL
 // =====================================================================
-function rating_html(d, number, total, is_practice) {
-  const circles = SCALE_LABELS.map((label, i) => `
+function rating_html(d, number, total, is_example) {
+  const circles = SCALE_LABELS.map((label, i) => {
+    // in an example: the expected circle is pre-selected and everything is locked
+    const state = is_example
+      ? (Number(d.rating) === i + 1 ? "checked disabled" : "disabled")
+      : "required";
+    return `
     <label class="choice">
-      <input type="radio" name="rating" value="${i + 1}" required>
+      <input type="radio" name="rating" value="${i + 1}" ${state}>
       <span class="dot">${i + 1}</span>
       <span class="scale-label">${label}</span>
-    </label>`).join("");
+    </label>`;
+  }).join("");
 
-  const label = is_practice ? `Practice item ${number}/${total}` : `Item ${number}/${total}`;
-  const help_label = is_practice ? "ⓘ Instructions" : "ⓘ Instructions and practice examples";
+  const box = (flag) => is_example ? (d[flag] ? "checked disabled" : "disabled") : "";
+
+  const label = is_example ? `Example ${number}/${total}` : `Item ${number}/${total}`;
   const top_bar = `<div class="top-bar">
       <span>${label}</span>
-      <button type="button" id="help-btn" class="link-btn">${help_label}</button>
+      <button type="button" id="help-btn" class="link-btn">${is_example ? "ⓘ Instructions" : "ⓘ Instructions and examples"}</button>
     </div>`;
 
+  const feedback = is_example ? `<div class="feedback">${d.feedback}</div>` : "";
+  const hint = is_example ? "Click Next or press SPACE to continue" : "Click Next or press SPACE to confirm";
+
   return `
-    ${top_bar}
-    ${kwic_html(d)}
-    <p class="question">${PROMPT}</p>
-    <div class="scale">${circles}</div>
-    <div class="flags">
-      <label><input type="checkbox" name="knowledge"> requires additional knowledge (geographical, names of places, maps etc.)</label>
-      <label><input type="checkbox" name="uncertain"> I am highly uncertain about my rating</label>
-    </div>
-    <p class="hint">Click Next or press SPACE to confirm</p>`;
+    <div class="${is_example ? "example-mode" : ""}">
+      ${top_bar}
+      ${kwic_html(d)}
+      <p class="question">${PROMPT}</p>
+      ${feedback}
+      <div class="scale">${circles}</div>
+      <div class="flags">
+        <label><input type="checkbox" name="knowledge" ${box("knowledge")}> requires additional knowledge (geographical, names of places, maps etc.)</label>
+        <label><input type="checkbox" name="uncertain" ${box("uncertain")}> I am highly uncertain about my rating</label>
+      </div>
+      <p class="hint">${hint}</p>
+    </div>`;
 }
 
-function rating_trial(item, number, total, is_practice, repetition = 0) {
+function rating_trial(item, number, total, is_example, repetition = 0, attention_check = 0) {
   return {
     type: jsPsychSurveyHtmlForm,
-    html: rating_html(item.data, number, total, is_practice),
+    html: rating_html(item.data, number, total, is_example),
     button_label: "Next",
     post_trial_gap: 400,
     data: {
-      task: is_practice ? "practice" : "rating",
+      task: is_example ? "example" : attention_check ? "attention_check" : "rating",
       trial: number,
       stimulus_hash: item.data.hash,
       repetition: repetition,   // 0 = normal item, 1 / 2 = first / second showing of a repeated item
+      attention_check: attention_check,   // 0 = normal item, 1 / 2 = first / second attention check
     },
     on_start: function () {
-      paused_ms = 0;
-      if (!is_practice) show_practice_tab();     // practice examples only once practice is finished
+      if (!is_example) show_practice_tab();     // examples only once practice is finished
     },
     on_load: function () {
       document.getElementById("help-btn").addEventListener("click", open_help_window);
@@ -213,26 +235,29 @@ function rating_trial(item, number, total, is_practice, repetition = 0) {
     },
     on_finish: function (data) {
       disable_space_shortcut();
+      if (is_example) return;
       data.rating = Number(data.response.rating);
       data.knowledge = Boolean(data.response.knowledge);
       data.uncertain = Boolean(data.response.uncertain);
-      data.response_time = Math.round(data.rt - paused_ms);   // in ms, help window time removed
+      data.response_time = Math.round(data.rt)
+      // Attention check: passed if rating is 5 and both boxes are ticked. The study goes on either way.
+      if (attention_check) data.check_passed = data.rating === 5 && data.knowledge && data.uncertain;
     },
   };
 }
 
-function feedback_trial(item) {
-  return {
-    type: jsPsychSurveyHtmlForm,
-    html: `${kwic_html(item.data)}
-           <div class="feedback">${item.data.feedback}</div>
-           <p class="hint">Click Next or press SPACE to continue</p>`,
-    button_label: "Next",
-    data: { task: "feedback" },
-    on_load: enable_space_shortcut,
-    on_finish: disable_space_shortcut,
-  };
-}
+// function feedback_trial(item) {
+//   return {
+//     type: jsPsychSurveyHtmlForm,
+//     html: `${kwic_html(item.data)}
+//            <div class="feedback">${item.data.feedback}</div>
+//            <p class="hint">Click Next or press SPACE to continue</p>`,
+//     button_label: "Next",
+//     data: { task: "feedback" },
+//     on_load: enable_space_shortcut,
+//     on_finish: disable_space_shortcut,
+//   };
+// }
 
 // =====================================================================
 // HELP WINDOW: opened with the (i) button in the top bar of each rating trial
@@ -249,7 +274,7 @@ let help_opened_at = 0;
 
 function setup_help_window() {
   const practice_tab = practice_items.length > 0
-    ? `<button type="button" id="practice-tab" class="tab hidden" data-pane="pane-practice">Practice examples</button>`
+    ? `<button type="button" id="practice-tab" class="tab hidden" data-pane="pane-practice">Examples</button>`
     : "";
 
   document.body.insertAdjacentHTML("beforeend", `
@@ -268,7 +293,6 @@ function setup_help_window() {
   const overlay = document.getElementById("help-overlay");
 
   document.getElementById("help-close").addEventListener("click", function () {
-    paused_ms += performance.now() - help_opened_at;   // don't count this time as response time
     overlay.classList.add("hidden");
   });
 
@@ -383,8 +407,22 @@ const thank_you = {
 // =====================================================================
 // TIMELINE
 // =====================================================================
+
+// An attention check looks like a regular item: the sentence asks for a specific answer
+function attention_check_item(number) {
+  return {
+    data: {
+      hash: "attention_check_" + number,
+      left_context: "Warning !!! this is an attention check. Please provide a rating of 5 (Completely) and tick both checkboxes.",
+      target: "---",
+      right_context: "",
+    },
+  };
+}
+
 // Main trials in random order, with the repeated items mixed in twice:
 // a first showing around 1/4 of the way, a second one around 3/4 of the way.
+// An attention check comes right after the repeated items of each of the two passes.
 function build_main_list(stimuli, repeated) {
   const main_items = jsPsych.randomization.shuffle(stimuli).slice(0, N_TRIALS || stimuli.length);
   const list = main_items.map((item) => ({ item: item, repetition: 0 }));
@@ -396,6 +434,13 @@ function build_main_list(stimuli, repeated) {
       const position = Math.max(0, mark + jsPsych.randomization.randomInt(-spread, spread));
       list.splice(position, 0, { item: item, repetition: pass + 1 });
     });
+    // attention check: right after the last repeated item of this pass
+    // (if there are no repeated items, it goes at the 1/4 or 3/4 mark)
+    let last = mark - 1;
+    list.forEach(function (entry, i) {
+      if (entry.repetition === pass + 1) last = i;
+    });
+    list.splice(last + 1, 0, { item: attention_check_item(pass + 1), repetition: 0, attention_check: pass + 1 });
   });
 
   return list;
@@ -412,20 +457,19 @@ function build_timeline(welcome_html, stimuli, repeated) {
     loop_function: () => !attention_passed,
   });
 
-  // Practice
+    // Examples
   if (practice_items.length > 0) {
-    timeline.push(text_screen("<h2>Let's start with some practice trials.</h2>"));
+    timeline.push(text_screen("<h2>Let's start with a few examples.</h2><p>For each one, you will see the sentence together with the expected rating and checkboxes, and a short explanation.</p>"));
     practice_items.forEach(function (item, i) {
       timeline.push(rating_trial(item, i + 1, practice_items.length, true));
-      if (item.data.feedback) timeline.push(feedback_trial(item));
     });
-    timeline.push(text_screen("<h2>Practice trials completed.</h2><p>Next comes the main experiment.</p>"));
+    timeline.push(text_screen("<h2>Examples completed.</h2><p>Next comes the main experiment.</p>"));
   }
 
   // Main experiment
   const main_list = build_main_list(stimuli, repeated);
   main_list.forEach(function (entry, i) {
-    timeline.push(rating_trial(entry.item, i + 1, main_list.length, false, entry.repetition));
+    timeline.push(rating_trial(entry.item, i + 1, main_list.length, false, entry.repetition, entry.attention_check));
   });
 
   timeline.push(self_evaluation);
@@ -444,7 +488,9 @@ async function main() {
 
   check_stimuli(stimuli);
   check_stimuli(repeated);
-  practice_items = jsPsych.randomization.shuffle(practice_items);
+  check_stimuli(practice_items);
+  check_examples(practice_items); 
+  // practice_items = jsPsych.randomization.shuffle(practice_items);
   setup_help_window();
   jsPsych.run(build_timeline(welcome_html, stimuli, repeated));
 }
