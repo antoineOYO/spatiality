@@ -32,7 +32,7 @@
             "target": "in",
             "right_context": "bars...\", said Nicolas as he was [...]",
             "text": "and also it's usually very noisy in bars...\", said Nicolas as he was [...]",
-            "feedback": "Most people would give a rating around 3: <b><u>in</u></b> says where noise happens, but only in general, without pointing to a particular bar.",
+            "feedback": "Most people would give a rating around 3, because the highlighted word says where noise happens, but only in general, without pointing to a particular bar.",
             "rating": 3,
             "knowledge": false,
             "uncertain": false
