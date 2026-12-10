@@ -2,11 +2,11 @@
     {
         "data": {
             "hash": "practice_1",
-            "left_context": "[...] and let's go",
-            "target": "to",
+            "left_context": "[...] and let's meet",
+            "target": "in front of",
             "right_context": "the Dipòsit de les Aigües !",
-            "text": "[...] and let's go to the Dipòsit de les Aigües!",
-            "feedback": "A rating of 5 is appropriate: the highlighted word answers TO WHERE. The first box is ticked because you need to recognise a named place (Dipòsit de les Aigües)",
+            "text": "[...] and let's meet in front of the Dipòsit de les Aigües!",
+            "feedback": "A rating of 5 is appropriate. The first checkbox should also be checked because the interpretation depends on identifying a named place (Dipòsit de les Aigües).",
             "rating": 5,
             "knowledge": true,
             "uncertain": false
@@ -16,10 +16,10 @@
         "data": {
             "hash": "practice_2",
             "left_context": "That handbag is done ",
-            "target": "by hand",
-            "right_context": " !",
-            "text": "That handbag is done by hand !",
-            "feedback": "An appropriate rating is 1, because the highlighted term answers HOW, not WHERE.",
+            "target": "by", 
+            "right_context": "hand!",
+            "text": "That handbag is done by hand!",
+            "feedback": "An appropriate rating is 1, because the highlighted term does not describe a visual arrangement.",
             "rating": 1,
             "knowledge": false,
             "uncertain": false
@@ -32,7 +32,7 @@
             "target": "in",
             "right_context": "bars...\", said Nicolas as he was [...]",
             "text": "and also it's usually very noisy in bars...\", said Nicolas as he was [...]",
-            "feedback": "Most people would give a rating around 3: <b><u>in</u></b> says where noise happens, but only in general, without pointing to a particular bar.",
+            "feedback": "Most people would give a rating around 3 because the highlighted word sets a spatial frame for the sentence, but refers to a general category rather than identifying a particular bar you could see or point at.",
             "rating": 3,
             "knowledge": false,
             "uncertain": false
@@ -45,7 +45,7 @@
             "target": "In",
             "right_context": " the main hall of the chess club, competitions are organised every first Sunday of the month.",
             "text": "In the main hall of the chess club, competitions are organised every first Sunday of the month.",
-            "feedback": "Most participants would likely choose 5 because the highlighted word sets a spatial frame for what is described in the sentence.",
+            "feedback": "Most participants would likely choose 5 because the highlighted word frames the action described in the sentence.",
             "rating": 5,
             "knowledge": true,
             "uncertain": false

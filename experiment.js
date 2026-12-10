@@ -9,10 +9,9 @@ const N_TRIALS = null;                              // number of main trials. nu
 // Data is only sent to DataPipe once you've put a real experiment id above
 const SAVE_ENABLED = DATAPIPE_ID !== "YOUR_DATAPIPE_ID";
 
-// const PROMPT = "To what extent does the highlighted word describe a spatial layout you could experience through vision?";
-// const SCALE_LABELS = ["Not at all<br>spatial", "Slightly<br>spatial", "Moderately<br>spatial", "Very<br>spatial", "Completely<br>spatial"];
-const PROMPT = "To what extent does the highlighted word answer a question such as “WHERE?”, “TO WHERE?” or “WHERE FROM?”";
-const SCALE_LABELS = ["Not at all", "Slightly", "Moderately", "Largely", "Completely"];
+const PROMPT = "To what extent does the highlighted word describe a spatial layout you could experience through vision?";
+const SCALE_LABELS = ["Not at all<br>spatial", "Slightly<br>spatial", "Moderately<br>spatial", "Very<br>spatial", "Completely<br>spatial"];
+
 
 // =====================================================================
 // SETUP
